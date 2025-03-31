@@ -2,6 +2,7 @@
 # project definition
 #
 project('spice-protocol',
+        'c',
         version : '0.14.5',
         license : 'BSD',
         meson_version : '>= 0.41.0')

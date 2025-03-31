@@ -5,6 +5,7 @@ variables:
                meson ninja-build gtk-doc glib2-devel
                gettext gettext-devel bzip2 rpmlint rpm-build
                mingw32-filesystem mingw64-filesystem
+               mingw32-gcc mingw64-gcc
 
 before_script:
 - dnf install -y $DEPS_COMMON

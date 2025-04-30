@@ -1,3 +1,8 @@
+Major changes in 0.14.5
+=======================
+* Add SPICE_MSG_DISPLAY_GL_SCANOUT2_UNIX
+* Fix for Windows Arm64 build
+
 Major changes in 0.14.4
 =======================
 * Fix enum deprecation warning for visual studio

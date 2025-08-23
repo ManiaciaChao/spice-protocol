@@ -212,7 +212,9 @@ typedef struct SPICE_ATTR_PACKED VDAgentMonitorsConfig {
     uint32_t num_of_monitors;
     uint32_t flags;
     VDAgentMonConfig monitors[0];
-    /* only sent if the FLAG_PHYSICAL_SIZE is present: */
+    /* Only sent if the VD_AGENT_CONFIG_MONITORS_FLAG_PHYSICAL_SIZE
+     * is present (which should be present only if the agent set
+     * VD_AGENT_CAP_MONITORS_PHYSICAL_SIZE): */
     /* VDAgentMonitorMM physical_sizes[0]; */
 } VDAgentMonitorsConfig;
 
@@ -381,6 +383,16 @@ enum {
     VD_AGENT_CAP_GRAPHICS_DEVICE_INFO,
     VD_AGENT_CAP_CLIPBOARD_NO_RELEASE_ON_REGRAB,
     VD_AGENT_CAP_CLIPBOARD_GRAB_SERIAL,
+    /* VD_AGENT_CONFIG_MONITORS_FLAG_PHYSICAL_SIZE is supported.
+     * Agent implementing this flag should allow larger packet sizes
+     * to allow further message extensions (the remaining part should
+     * be ignored).
+     * Clients should not use this flag if the agent did not set this flags
+     * and have packet size exactly
+     * sizeof(VDAgentMonitorsConfig) + num_of_monitors * sizeof(VDAgentMonConfig)
+     * for compatibility with old agents.
+     */
+    VD_AGENT_CAP_MONITORS_PHYSICAL_SIZE,
     VD_AGENT_END_CAP,
 };
 

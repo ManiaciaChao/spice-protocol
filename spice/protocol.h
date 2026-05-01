@@ -155,6 +155,7 @@ enum {
 
 enum {
     SPICE_INPUTS_CAP_KEY_SCANCODE,
+    SPICE_INPUTS_CAP_TOUCHPAD_RAW,
 };
 
 enum {
